@@ -9,7 +9,7 @@ Il progetto è in corso: la revisione attuale è la **Rev. 4**. Lo storico compl
 
 | Cartella | Contenuto |
 |----------|-----------|
-| `sorgenti/` | Sorgenti di ogni unità (27 cartelle). Ognuna ha `unit.cc`, `header.c`, il motore, `config.mk`, `Makefile` e un proprio `LEGGIMI.md` con controlli, ricette e note |
+| Cartelle delle unità nella radice | Sorgenti di ogni unità (incl. `filanda/`). Ognuna ha `unit.cc`, `header.c`, il motore, `config.mk`, `Makefile` e un proprio `LEGGIMI.md` con controlli, ricette e note |
 | `unita/` | I file `.nts1mkiiunit` compilati, pronti da installare |
 | `test/` | Test in simulazione e banco di prova ARM (`test/banco_arm`) |
 | `importate/` | Unità realizzate prima della suite (THALOS TURING V2.0, GHOST RADIO, ORBITAL V1.4), incluse senza modifiche |
@@ -21,6 +21,7 @@ Il progetto è in corso: la revisione attuale è la **Rev. 4**. Lo storico compl
 
 | Unità | Tipo | Descrizione breve |
 |-------|------|-------------------|
+| [FILANDA](filanda/LEGGIMI.md) | oscillatore | String machine parafonica a sei voci, registri 8′/4′ ed ensemble integrato; 0.1.0 collaudata su NTS-1 mkII reale ([unità](unita/filanda.nts1mkiiunit)) |
 | ARMONIA | modulazione | Armonizzatore denso: due voci trasposte, ciascuna raddoppiata da una copia scordata |
 | ROMANZA | oscillatore | Frammenti di parole comprensibili |
 | RADIOLINA | oscillatore | Frasi vocali, ispirata a GHOST RADIO; usata dal vivo |
@@ -47,7 +48,7 @@ I file in `unita/` (e quelli in `importate/`) si caricano sul NTS-1 mkII come qu
 Serve il logue SDK di Korg. Ogni unità si compila dalla propria cartella:
 
 ```bash
-cd sorgenti/armonia
+cd armonia
 make
 ```
 

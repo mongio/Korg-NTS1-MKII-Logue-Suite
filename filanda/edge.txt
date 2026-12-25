@@ -1,0 +1,14 @@
+PASS  invalid descriptors rejected
+PASS  48 kHz mono OSC init
+PASS  out-of-range events ignored
+PASS  extreme parameter writes clamped
+PASS  zero-velocity Note On equals Note Off, uniform dynamics
+PASS  seventh note steals oldest, late or stray releases do not silence neighbours
+PASS  out-of-order releases reach silence
+PASS  tail reused before stealing held key
+extreme automation peak 0.4930888  largest sample step 0.0548258
+PASS  extreme modulation, 0..64 frames, guard samples intact
+PASS  panic silences extreme automation
+PASS  suspend and resume clear old notes
+PASS  playing resumes after reset
+0 failure(s)

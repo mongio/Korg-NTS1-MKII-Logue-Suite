@@ -1,0 +1,52 @@
+PASS  silent on reset
+rEG    0   220 Hz 0.0670948   440 Hz 0.0144637
+PASS  8 foot fundamental
+rEG  340   220 Hz 0.0670948   440 Hz 0.0144637
+PASS  8 foot fundamental
+rEG  341   220 Hz 0.0483083   440 Hz 0.0260347
+PASS  combined footages
+rEG  512   220 Hz 0.0483083   440 Hz 0.0260347
+PASS  combined footages
+rEG  682   220 Hz 0.0483083   440 Hz 0.0260347
+PASS  combined footages
+rEG  683   220 Hz 0.0000000   440 Hz 0.0289274
+PASS  4 foot octave only
+rEG 1023   220 Hz 0.0000000   440 Hz 0.0289274
+PASS  4 foot octave only
+key 48   before 0.0776670   after 0.0776672
+PASS  held voice audible
+PASS  other voices sustained
+key 51   before 0.0751806   after 0.0751792
+PASS  held voice audible
+PASS  other voices sustained
+key 53   before 0.0730165   after 0.0730153
+PASS  held voice audible
+PASS  other voices sustained
+key 55   before 0.0703777   after 0.0000005
+PASS  held voice audible
+PASS  inner voice released by velocity zero
+key 57   before 0.0670982   after 0.0670977
+PASS  held voice audible
+PASS  other voices sustained
+key 59   before 0.0630962   after 0.0630940
+PASS  held voice audible
+PASS  other voices sustained
+PASS  all gates released, minimum sustain
+slow attack onset 0.004694   sustained 0.060688   legato 0.070247
+PASS  no common attack retrigger on legato
+tail 300-600 ms   SUSt 0 0.0001533   SUSt 100 0.0304555
+PASS  sustain extends release
+PASS  repeated key, one release, no displaced neighbours
+bend  8192   target 110.000 Hz   amplitude 0.0794553   adjacent 0.0004510
+PASS  pitch bend target and return
+bend     0   target 97.999 Hz   amplitude 0.0803549   adjacent 0.0011927
+PASS  pitch bend target and return
+bend 16383   target 123.471 Hz   amplitude 0.0783302   adjacent 0.0003123
+PASS  pitch bend target and return
+bend  8192   target 110.000 Hz   amplitude 0.0794553   adjacent 0.0004561
+PASS  pitch bend target and return
+PASS  panic clears voices and tails immediately
+PASS  finite output including irregular blocks
+absolute peak 0.9728744
+PASS  peak within full scale
+0 failure(s)

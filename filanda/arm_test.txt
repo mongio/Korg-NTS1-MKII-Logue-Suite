@@ -1,0 +1,2 @@
+ELF OK, 9812 bytes mapped, 17 callbacks + header
+PASS Cortex-M7 emulation, init, registers, 6 notes, bend, release, velocity 0, panic and lifecycle

@@ -9,10 +9,12 @@
 | 3 | 13/10/2026 | Ottimizzazione di tutte le unità senza cambiare il suono (da −12% a −49% di calcolo); scritte del display corrette; BOBINA/BOBINA-D 0.3 (zone del knob come cifra intera); MEE-NAH 0.3 (HOLD2/3/4) |
 | 4 | 13/10/2026 (in corso) | Nuovo oscillatore ROMANZA 0.1 (frammenti di parole comprensibili, banco a 8 kHz); nuovo delay SEAGULL 0.1 (gabbiani lontani nelle ripetizioni, da VOX INJECT); HOLD con accumulo delle note in MEE-NAH 0.4 e ROMANZA 0.2; FRAMMENTI-R 0.1 (REVERB, piastra + shimmer); SUPERFLANGER 0.1 e SUPERPHASER 0.1 (MOD); SUPERORBITAL 0.1 (MOD, da ORBITAL14) → 0.2 (XPHASER, XFLANGE, XJET); BOBINA / BOBINA-D 0.4 (trasporto a 4 posizioni, AUTO); MEE-NAH 0.5 e ROMANZA 0.3 (tolte le PARA, solo HOLD); aggiunte alla suite, senza modifiche, le unità dell'utente THALOS TURING V2.0, GHOST RADIO (v0.3, A, B, C, D) e ORBITAL V1.4, con i loro manuali; nuovo riverbero STANZE 0.1 (4 modalità NEBBIA/FOSCHIA/TEATRO/CATTEDRALE, ricostruito "in camera pulita" da quattro riverberi per Prologue); nuovo delay LOLA-D 0.1 (abbai di cane CC0, motore di SEAGULL); nuovo oscillatore RADIOLINA 0.1 (frase "ahimiamor", ispirato a GHOST RADIO) → 0.2 (seconda frase, PHRASE A/B/ALT/RANDOM, ADPCM); nuova modulazione STORMO 0.1 (chorus a stormo con falco); nuova modulazione GESTO 0.1 (il movimento del knob B come modulazione a tempo); RADIOLINA 0.3 (CHORDS) e 0.4 (frase B intonata); tolta la v0.1; RADIOLINA 0.5 (Mina allo stesso volume, PAD, CHORDS FIX, progressioni brevi, PLAY = KEY+PHRASE); nuova modulazione TELAIO 0.1 (macchina di Turing come modulazione); nuova modulazione MAREA 0.1 (onde che fanno ruotare sette effetti); nuova modulazione CAOS 0.1 (attrattore di Lorenz); MAREA e CAOS 0.2 (molto più incisive), STANZE 0.2 (DEPTH coerente); nuova modulazione ARMONIA 0.1 (armonizzatore denso) |
 
+**25/12/2026:** aggiunta FILANDA 0.1.0 (OSC), collaudo sul synth reale confermato da Maurizio; sorgenti e test in `filanda/`.
+
 ## Convenzioni per le nuove unità
 - Developer ID sempre **MTXT**; unit ID progressivo per tipo di modulo. Usati finora: osc 1, 2, 4, 10, 13, 21 – delfx 3, 7, 14, 20 – modfx 5, 9, 11, 16, 17, 18, 22, 23, 24, 25, 26, 27 – revfx 6, 8, 12, 15, 19. revfx 19 STANZE, delfx 20 LOLA-D, osc 21 RADIOLINA, modfx 22 STORMO, modfx 23 GESTO, modfx 24 TELAIO, modfx 25 MAREA, modfx 26 CAOS, modfx 27 ARMONIA. Prossimo libero: **28**.
-- Le unità dell'utente aggiunte alla suite (THALOS, GHOST RADIO, ORBITAL) mantengono i loro unit ID originali a 4 caratteri (es. 0x54555233 per THALOS), che non collidono con quelli progressivi della suite.
-- Ogni unità ha la sua cartella in `sorgenti/` con header.c, unit.cc, motore .h, config.mk, Makefile e LEGGIMI.md.
+- Le unità dell'utente aggiunte alla suite (THALOS, GHOST RADIO, ORBITAL) mantengono i loro unit ID originali a 4 caratteri (es. 0x54555233 per THALOS), che non collidono con quelli progressivi della suite. FILANDA mantiene il proprio ID a quattro caratteri `FILA` (0x46494C41).
+- Ogni unità ha la sua cartella nella radice del repository con header.c, unit.cc, motore .h, config.mk, Makefile e LEGGIMI.md.
 - Ogni revisione del progetto produce un archivio `mario_texture_nts1_revN.zip` e aggiorna questo file (storico, tabella unità, da verificare, prossimi passi).
 - Prima della consegna: test in simulazione (intonazione, livelli, DC, clipping, NaN, CPU), verifica dei parametri letti dal file compilato, controllo dei caratteri del display e misura nel banco di prova ARM (`test/banco_arm`).
 - Compilazione: `-O2` (velocità) per tutte le unità; MEE-NAH resta `-Os` con `__attribute__((optimize("O2")))` sulle sole funzioni audio, per stare nei 48 KB.
@@ -20,6 +22,7 @@
 ## Unità (Rev. 4)
 | Unità | Tipo | Unit ID | Versione | File | Peso / limite | Stato |
 |-------|------|---------|----------|------|---------------|-------|
+| FILANDA | oscillatore | 0x46494C41 (FILA) | 0.1.0 | filanda.nts1mkiiunit | 9,1 / 48 KB | collaudata su NTS-1 mkII reale (25/12/2026); casi limite MIDI da documentare |
 | TURING SEQ | oscillatore | 1 | 1.3.0 | turing_seq.nts1mkiiunit | 14,5 / 48 KB | v1.1 provata; v1.3 da provare (scritte del display) |
 | TURING WAVE | oscillatore | 2 | 1.1.0 | turing_wave.nts1mkiiunit | 6,6 / 48 KB | **provato: si lascia così** (v1.1 solo ottimizzata) |
 | FRAMMENTI | delay (slot DELAY) | 3 | 0.2.0 | frammenti.nts1mkiiunit | 11,6 / 24 KB (+ buffer SDRAM) | **provato: OK** (v0.2 ottimizzata, scritte PITCH) |
@@ -50,7 +53,7 @@
 | LOLA | oscillatore | 10 | 0.2.0 | lola.nts1mkiiunit | 12,1 / 48 KB | da provare |
 | RADIO-W | modulazione (slot MOD) | 11 | 0.2.0 | radio_w.nts1mkiiunit | 12,0 / 16 KB (+128 KB SDRAM) | alternativa a RADIO, da confrontare |
 
-Ogni cartella in `sorgenti/` ha il suo LEGGIMI.md con controlli, ricette e note.
+Ogni cartella nella radice del repository ha il suo LEGGIMI.md con controlli, ricette e note.
 
 ## Rev. 3 – ottimizzazione (stesso suono, meno calcolo)
 Tempo per elaborare 10 s di audio nel banco di prova ARM (emulatore; vale come confronto, non come carico reale):
